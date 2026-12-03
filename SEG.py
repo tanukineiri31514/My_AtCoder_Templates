@@ -1,3 +1,12 @@
+# 基本演算
+fsum = lambda a,b:a+b
+fsub = lambda a,b:a-b
+fmul = lambda a,b:a*b
+
+# ビット演算
+for_ = lambda a,b:a|b
+fand = lambda a,b:a&b
+fxor = lambda a,b:a^b
 
 class LSeg:
     def __init__(self, A, op, e, mapping, composition, id_):
@@ -246,6 +255,16 @@ list_seg_tree()   : 木の内部配列取得
 ※ 区間は[l,r)
 ※ mapping等は操作に応じて変更
 ※ max_right/min_leftは判定の単調性が必要
+
+# 基本演算
+fsum = lambda a,b:a+b
+fsub = lambda a,b:a-b
+fmul = lambda a,b:a*b
+
+# ビット演算
+for_ = lambda a,b:a|b
+fand = lambda a,b:a&b
+fxor = lambda a,b:a^b
 """
 
 
@@ -390,3 +409,47 @@ class Seg:
 
         return 0
 
+
+"""
+LSeg(A, op, e, mapping, composition, id_)
+
+op(a,b)           : 区間情報の結合
+e                 : opの単位元
+mapping(f,x)      : xに操作fを適用
+composition(f,g)  : gの後にfを適用
+id_               : 何もしない操作
+
+update(i,x)       : 1点代入
+add(i,x)          : 1点加算（数値用）
+get(i)            : 1点取得
+query(l,r)        : 区間取得
+all()             : 全体取得
+apply(l,r,f)      : 区間更新
+max_right(l,f)    : 条件を満たす最大の右端
+min_left(r,f)     : 条件を満たす最小の左端
+print()           : 配列表示
+list_seg()        : 配列取得
+print_tree()      : 木の内部表示
+list_seg_tree()   : 木の内部配列取得
+
+# 区間加算 + 区間最小値
+# op = min
+# e = INF
+# mapping = lambda f,x: x+f
+# composition = lambda f,g: f+g
+# id_ = 0
+
+※ 区間は[l,r)
+※ mapping等は操作に応じて変更
+※ max_right/min_leftは判定の単調性が必要
+
+# 基本演算
+fsum = lambda a,b:a+b
+fsub = lambda a,b:a-b
+fmul = lambda a,b:a*b
+
+# ビット演算
+for_ = lambda a,b:a|b
+fand = lambda a,b:a&b
+fxor = lambda a,b:a^b
+"""
