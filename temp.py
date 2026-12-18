@@ -70,10 +70,6 @@ def ps_2dm(g:list,pos:tuple,add=1):
     g[a][d+1] -= add
     g[c+1][b] -= add
     return g
-def alpha_id(c):
-    if'a'<=c<='z':return ord(c)-96
-    if'A'<=c<='Z':return ord(c)-38
-    raise ValueError("alphabet only")
 def rle(s): # ランレングス圧縮
     res = []
     cur = s[0]
@@ -139,7 +135,12 @@ def mgraf(N,M,Indexed=1,Directions=False,Wights=False):
         if Directions:
             g[v].append((w,u) if Wights else u)
     return g
-
+def med(l):
+    l = sort(l)
+    le = len(l)
+    if le%2:
+        return l[(le//2)]
+    return (l[le//2] + l[(le//2)-1])//2
 """
 bit temp
 
