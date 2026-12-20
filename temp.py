@@ -141,6 +141,10 @@ def med(l):
     if le%2:
         return l[(le//2)]
     return (l[le//2] + l[(le//2)-1])//2
+
+def harf(l,mount = 2):
+    ll = len(l)
+    return l[:ll//mount],l[l//mount:]
 """
 bit temp
 
